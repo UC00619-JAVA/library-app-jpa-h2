@@ -12,6 +12,8 @@ public interface BookRepository extends JpaRepository<Book, Long> {
     // Derived methods: Spring Data reads the method name and writes the SQL
     List<Book> findByAuthor(String author);
 
+    List<Book> findByAuthorAndTitle(String author, String title);
+
     List<Book> findByPublishedYearGreaterThan(int year);
 
     List<Book> findByTitleContainingIgnoreCase(String text);
